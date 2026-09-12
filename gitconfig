@@ -29,7 +29,6 @@
 	status = auto
 	branch = auto
 [core]
-	excludesfile = ~/.gitignore
 	pager = less -x4
 	editor = vim
 [mergetool]
