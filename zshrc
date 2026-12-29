@@ -76,14 +76,35 @@ setopt share_history          # share command history data
 # Case insensitive tab completion
 zstyle ':completion:*' matcher-list '' 'm:{a-zA-Z}={A-Za-z}'
 
-# line up/down searching with current text search
-autoload -U up-line-or-beginning-search
-autoload -U down-line-or-beginning-search
+###################
+#      Keys       #
+###################
+
+# Vi keymap. All custom bindings below use explicit -M viins so they
+# don't depend on which keymap is "main" when this file runs — the
+# system /etc/zshrc binds into whichever map is current.
+bindkey -v
+
+autoload -Uz up-line-or-beginning-search down-line-or-beginning-search
+autoload -Uz edit-command-line
+
 zle -N up-line-or-beginning-search
 zle -N down-line-or-beginning-search
+zle -N edit-command-line
 
-bindkey "^[[A" up-line-or-beginning-search # Up
-bindkey "^[[B" down-line-or-beginning-search # Down
+# History search on Up/Down (matches text before the cursor)
+bindkey -M viins '^[[A' up-line-or-beginning-search
+bindkey -M viins '^[[B' down-line-or-beginning-search
+
+# Home / End / forward Delete — stock viins doesn't bind these, and
+# /etc/zshrc's terminfo binds land in the emacs keymap
+bindkey -M viins '^[[H' beginning-of-line
+bindkey -M viins '^[[F' end-of-line
+bindkey -M viins '^[[3~' delete-char
+
+# Edit the current command line in $EDITOR. (^Xe is bound again after
+# compinit at the end of the file — compinit claims it for _expand_word.)
+bindkey -M viins '^X^E' edit-command-line
 
 
 
@@ -93,11 +114,6 @@ bindkey "^[[B" down-line-or-beginning-search # Down
 
 # cd to directories in these places, if name typed
 #cdpath=( ~/Projects/ ~ )
-
-# Enable Ctrl-x-e to edit command line
-autoload -U edit-command-line
-zle -N edit-command-line
-bindkey '^x^e' edit-command-line
 
 
 ####################
@@ -131,3 +147,7 @@ autoload -Uz compinit
 if ! [[ $PATH == */opt/homebrew/sbin* ]]; then
     export PATH="/opt/homebrew/sbin:$PATH"
 fi
+
+# compinit above rebinds ^Xe to _expand_word; restore Ctrl-X-e for
+# editing the command line in $EDITOR
+bindkey -M viins '^Xe' edit-command-line
