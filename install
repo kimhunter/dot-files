@@ -9,9 +9,10 @@ is_excluded() {
   case "$1" in
     install \
     | CLAUDE.md \
-    | verify.rb \
-    | setup.py \
     | hgrc \
+    | osx \
+    | setup.py \
+    | verify.rb \
     | README*)
       return 0
       ;;
