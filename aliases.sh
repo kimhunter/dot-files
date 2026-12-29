@@ -25,7 +25,6 @@ alias fjson="python3 -mjson.tool"
 alias r='rake'
 alias kax="ka Xcode"
 alias glat="git --no-pager log -n3"
-alias mybranches="git branch | grep -E kim | grep -v '/exp/'"
 alias xcwhich="xcode-select -print-path; xcodebuild -version"
 
 alias xcrmdd="rm -rdf ~/NoBackup/Xcode"
@@ -93,12 +92,6 @@ function h() {
 # useful command to find what you should be aliasing:
 alias profileme="history | awk '{print \$2}' | awk 'BEGIN{FS=\"|\"}{print \$1}' | sort | uniq -c | sort -n | tail -n 20 | sort -nr"
 
-
-function to_ipod() {
-   VAL="HandBrakeCLI -i ${1} -o ${1}.mp4 --preset=\"iPhone & iPod Touch\""
-   echo $VAL
-   sh -c $VAL
-}
 
 function install_py_version() {
     for v in $*; do
