@@ -22,7 +22,7 @@ alias FinderZip="ditto -c -k --sequesterRsrc --keepParent" # params AppName.app 
 alias ox="xcselect -o"
 alias svnig="svn propedit svn:ignore"
 alias cff="clang-format -style=file"
-alias fjson="python -mjson.tool"
+alias fjson="python3 -mjson.tool"
 alias r='rake'
 alias kax="ka Xcode"
 alias glat="git --no-pager log -n3"
@@ -84,7 +84,7 @@ function psg() {
 #python
 # show help doc for symbol e.g. $ ph dict
 function ph() {
-    python -c "help($1)"
+    python3 -c "help($1)"
 }
 
 # Haskell
@@ -109,7 +109,7 @@ function install_py_version() {
 }
 
 function jsoncurl() {
-    curl $* | python -mjson.tool
+    curl $* | python3 -mjson.tool
 }
 
 function fill_file() {
