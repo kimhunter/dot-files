@@ -19,7 +19,6 @@ export EDITOR='vim'
 export GIT_EDITOR=$EDITOR
 export MYSQL_PS1="mysql \U>\_"
 export PYTHONSTARTUP=$HOME/.pythonrc.py
-export RUBYOPT="rubygems"
 #export VISUAL="mate -r"
 
 smiley_status() {
