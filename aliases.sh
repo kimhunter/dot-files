@@ -136,7 +136,7 @@ alias fo=go
 
 function desym
 {
-/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/Library/PrivateFrameworks/DTDeviceKit.framework/Versions/Current/Resources/symbolicatecrash -A -v $1 . | more
+/Applications/Xcode.app/Contents/SharedFrameworks/DVTFoundation.framework/Versions/A/Resources/symbolicatecrash -A -v $1 . | more
 }
 
 export DEV_FOLDER=/Applications/Xcode.app/Contents/Developer
