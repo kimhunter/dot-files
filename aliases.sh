@@ -20,7 +20,6 @@ alias FinderZip="ditto -c -k --sequesterRsrc --keepParent" # params AppName.app 
 
 # Development
 alias ox="xcselect -o"
-alias cff="clang-format -style=file"
 alias fjson="python3 -mjson.tool"
 alias r='rake'
 alias kax="ka Xcode"
