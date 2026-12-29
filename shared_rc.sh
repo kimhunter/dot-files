@@ -1,9 +1,10 @@
 PATH=/usr/local/bin:/usr/local/sbin:/usr/bin:/bin:/usr/sbin:/sbin
 
-#include python user installs in path
-if [ -d "$HOME/Library/Python/3.9/bin" ]; then
-    PATH="$PATH:$HOME/Library/Python/3.9/bin"
-fi
+# python user installs in path — kept (commented out) for future use:
+# re-enable if a python user-bin dir ever needs to be on PATH again.
+# if [ -d "$HOME/Library/Python/3.9/bin" ]; then
+#     PATH="$PATH:$HOME/Library/Python/3.9/bin"
+# fi
 
 export PATH=/opt/homebrew/bin:$PATH:~/.bin:~/Library/haskell/bin
 
