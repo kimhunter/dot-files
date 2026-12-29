@@ -35,7 +35,15 @@ defaults write com.apple.desktopservices DSDontWriteNetworkStores -bool true
 defaults write com.apple.finder FXEnableExtensionChangeWarning -bool false
 
 # Show item info below desktop icons
-/usr/libexec/PlistBuddy -c "Set :DesktopViewSettings:IconViewSettings:showItemInfo true" ~/Library/Preferences/com.apple.finder.plist
+FINDER_PLIST="$HOME/Library/Preferences/com.apple.finder.plist"
+if [ -f "$FINDER_PLIST" ]; then
+  # Ensure the settings dicts exist (Add is a no-op-error if already present)
+  /usr/libexec/PlistBuddy -c "Add :DesktopViewSettings dict" "$FINDER_PLIST" 2>/dev/null
+  /usr/libexec/PlistBuddy -c "Add :DesktopViewSettings:IconViewSettings dict" "$FINDER_PLIST" 2>/dev/null
+  # Set the value, creating the key if it doesn't exist yet (Set alone fails on a missing key)
+  /usr/libexec/PlistBuddy -c "Set :DesktopViewSettings:IconViewSettings:showItemInfo true" "$FINDER_PLIST" 2>/dev/null ||
+    /usr/libexec/PlistBuddy -c "Add :DesktopViewSettings:IconViewSettings:showItemInfo bool true" "$FINDER_PLIST"
+fi
 
 # Enable tap to click (Trackpad)
 defaults write com.apple.driver.AppleBluetoothMultitouch.trackpad Clicking -bool true
