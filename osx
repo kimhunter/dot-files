@@ -1,10 +1,6 @@
 # Disable menu bar transparency
 #defaults write NSGlobalDomain AppleEnableMenuBarTransparency -bool true
 
-# Show remaining battery time; hide percentage
-defaults write com.apple.menuextra.battery ShowPercent -string "NO"
-defaults write com.apple.menuextra.battery ShowTime -string "YES"
-
 # Expand save panel by default
 defaults write NSGlobalDomain NSNavPanelExpandedStateForSaveMode -bool true
 
@@ -57,35 +53,15 @@ defaults write com.apple.Safari ProxiesInBookmarksBar "()"
 # Only use UTF-8 in Terminal.app
 #defaults write com.apple.terminal StringEncodings -array 4
 
-# Disable the Ping sidebar in iTunes
-#defaults write com.apple.iTunes disablePingSidebar -bool true
-
-# Disable all the other Ping stuff in iTunes
-#defaults write com.apple.iTunes disablePing -bool true
-
 # Disable send and reply animations in Mail.app
 #defaults write com.apple.Mail DisableReplyAnimations -bool true
 #defaults write com.apple.Mail DisableSendAnimations -bool true
-
-# Disable Resume system-wide
-defaults write NSGlobalDomain NSQuitAlwaysKeepsWindows -bool true 
-defaults write com.apple.Preview NSQuitAlwaysKeepsWindows -bool false
-defaults write com.apple.QuickTimePlayerX NSQuitAlwaysKeepsWindows -bool false
-
-# enable Dashboard dev mode (allows keeping widgets on the desktop)
-defaults write com.apple.dashboard devmode -bool true
-
-# Safari activity collapsed
-defaults write com.apple.Safari ActivitiesStartExpanded -boolean NO
 
 # Reset Launchpad
 [ -e ~/Library/Application\ Support/Dock/*.db ] && rm ~/Library/Application\ Support/Dock/*.db
 
 # Show the ~/Library folder
 chflags nohidden ~/Library
-
-# Disable local Time Machine backups
-#hash tmutil &> /dev/null && sudo tmutil disablelocal
 
 # Kill affected applications
 for app in Safari Finder Dock Mail; do killall "$app"; done
