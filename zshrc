@@ -128,6 +128,14 @@ setopt list_ambiguous
 setopt completealiases
 setopt correct
 
+# Navigable completion menus (Up/Down cycle through matches while a list
+# is shown; history search still works on an empty line). zsh/complist must
+# be loaded before compinit for the menu-selection widgets.
+zmodload zsh/complist
+zstyle ':completion:*' menu select
+zstyle ':completion:*' use-cache on
+zstyle ':completion:*' cache-path "$HOME/.zcompcache"
+
 # Brew completion
 if [[ -d /opt/homebrew/share/zsh/site-functions ]]; then
   FPATH="/opt/homebrew/share/zsh/site-functions:${FPATH}"
