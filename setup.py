@@ -74,7 +74,7 @@ def main() -> int:
             if do_replace:
                 replace_file(src_file, dst_file)
             else:
-                print(f"skipping ~/.{dst_file.name}")
+                print(f"skipping ~/.{src_file.name}")
         else:
             replace_file(src_file, dst_file)
 
