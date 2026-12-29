@@ -1,12 +1,7 @@
 
-# default path so if i reload i don't get slow downs
-export PYENV_ROOT="$HOME/.pyenv"
-export GOPATH=$HOME/Projects/go
-
-PATH=/usr/local/bin:/usr/local/sbin:/usr/bin:/bin:/usr/sbin:/sbin
-PATH=$PYENV_ROOT/bin:$PATH:~/.bin:$GOPATH/bin
-export PATH=$PATH
-
+# ~/.bin holds this repo's scripts. bashrc is sourced by bash_profile, so
+# login shells get this too.
+export PATH="$PATH:$HOME/.bin"
 
 smiley_status() {
   if [ $? = 0 ]; then
@@ -16,12 +11,15 @@ smiley_status() {
   fi
 }
 
+
 export PS1='$(hostname -s): \w $(__git_ps1 " \[${COLOR_RED}\](%s$(evil_git_dirty))\[${COLOR_NC}\]")\n$(echo -ne $SMILEY) '
 export LESS="-R"
 export TERM=xterm-256color
 export CLICOLOR=1
 export EDITOR='vim'
 export GIT_EDITOR=$EDITOR
+export HOMEBREW_NO_ANALYTICS=1
+export HOMEBREW_AUTO_UPDATE_SECS=172800
 #export VISUAL="mate -r"
 export JAVA_OPTS="-Dfile.encoding=UTF-8"
 
@@ -72,11 +70,6 @@ shopt -s histappend
 
 if [[ -f .other_bashrc ]]; then
     source .other_bashrc
-fi
-
-#eval "$(rbenv init -)"
-if command -v pyenv >/dev/null 2>&1; then
-    eval "$(pyenv init -)"
 fi
 
 #export PYTHONSTARTUP=$HOME/.pythonrc.py

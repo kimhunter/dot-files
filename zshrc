@@ -3,9 +3,6 @@
 # Uncomment to profile shell startup, then run `zprof` at the prompt
 #zmodload zsh/zprof
 
-if [[ -r ~/.shared_rc.sh ]]; then
-    . ~/.shared_rc.sh
-fi
 if [[ -r ~/.aliases.sh ]]; then
     . ~/.aliases.sh
 fi
@@ -18,6 +15,11 @@ fi
 #   Environment   #
 ###################
 MANPAGER="less --use-color -Dd+B -Du+208"
+export HOMEBREW_NO_ANALYTICS=1
+export HOMEBREW_AUTO_UPDATE_SECS=172800
+export LESS="-R"
+export EDITOR='vim'
+export GIT_EDITOR=$EDITOR
 
 ###################
 #     Options     #
