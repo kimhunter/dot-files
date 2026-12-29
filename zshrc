@@ -144,10 +144,6 @@ autoload -Uz compinit
     fi
 }
 
-if ! [[ $PATH == */opt/homebrew/sbin* ]]; then
-    export PATH="/opt/homebrew/sbin:$PATH"
-fi
-
 # compinit above rebinds ^Xe to _expand_word; restore Ctrl-X-e for
 # editing the command line in $EDITOR
 bindkey -M viins '^Xe' edit-command-line

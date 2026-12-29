@@ -4,7 +4,7 @@ export PYENV_ROOT="$HOME/.pyenv"
 export GOPATH=$HOME/Projects/go
 
 PATH=/usr/local/bin:/usr/local/sbin:/usr/bin:/bin:/usr/sbin:/sbin
-PATH=$PYENV_ROOT/bin:$PATH:~/.bin:~/Library/haskell/bin:$GOPATH/bin
+PATH=$PYENV_ROOT/bin:$PATH:~/.bin:$GOPATH/bin
 export PATH=$PATH
 
 

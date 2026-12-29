@@ -1,4 +1,9 @@
-PATH=/usr/local/bin:/usr/local/sbin:/usr/bin:/bin:/usr/sbin:/sbin
+# Bootstrap the standard dirs only when they are missing. Never discard a
+# PATH that /etc/zprofile's path_helper, ~/.zprofile or the parent shell
+# already built — testing for an empty PATH would essentially never fire.
+if [[ ":$PATH:" != *":/usr/bin:"* || ":$PATH:" != *":/bin:"* ]]; then
+    PATH=/usr/local/bin:/usr/local/sbin:/usr/bin:/bin:/usr/sbin:/sbin
+fi
 
 # python user installs in path — kept (commented out) for future use:
 # re-enable if a python user-bin dir ever needs to be on PATH again.
@@ -6,7 +11,12 @@ PATH=/usr/local/bin:/usr/local/sbin:/usr/bin:/bin:/usr/sbin:/sbin
 #     PATH="$PATH:$HOME/Library/Python/3.9/bin"
 # fi
 
-export PATH=/opt/homebrew/bin:$PATH:~/.bin:~/Library/haskell/bin
+# Personal bin dir. zsh gets this from ~/.zprofile, which runs for login
+# shells; this is the bash side. (bashrc doesn't source this file yet, so
+# this stays inert until it does.)
+if [[ -n $BASH_VERSION ]]; then
+    export PATH=$PATH:~/.bin
+fi
 
 
 export PYENV_ROOT="$HOME/.pyenv"

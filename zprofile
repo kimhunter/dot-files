@@ -1,0 +1,50 @@
+# vim:ft=zsh
+#
+# ~/.zprofile — environment for *login* shells.
+#
+# Read once per login shell, after /etc/zprofile (so after path_helper) and
+# before ~/.zshrc:
+#
+#   /etc/zshenv   ~/.zshenv   /etc/zprofile   ~/.zprofile
+#   /etc/zshrc    ~/.zshrc    /etc/zlogin     ~/.zlogin
+#
+# Non-login shells — `zsh -c`, `#!/bin/zsh` scripts, `ssh host command` —
+# never read this file; they only see ~/.zshenv. Put anything that has to
+# work there in ~/.zshenv instead.
+
+# Collapse duplicate PATH entries; first occurrence wins.
+typeset -U path PATH
+
+###################
+#      PATH       #
+###################
+
+# Homebrew. /etc/paths.d/homebrew already puts the prefix on PATH for login
+# shells — path_helper runs in /etc/zprofile — but only *after* /etc/paths,
+# so /usr/local/bin and TeX currently win. We only add the prefix when it is
+# missing, so the order path_helper chose is never shuffled. Resolve it
+# without forking to `brew --prefix` where the usual locations apply.
+brew_prefix=
+if [[ -x /opt/homebrew/bin/brew ]]; then
+    brew_prefix=/opt/homebrew
+elif [[ -x /usr/local/bin/brew ]]; then
+    brew_prefix=/usr/local
+elif (( $+commands[brew] )); then
+    brew_prefix=$(command brew --prefix 2>/dev/null)
+fi
+
+if [[ -n $brew_prefix && -d $brew_prefix/bin ]] \
+    && (( ! ${path[(I)$brew_prefix/bin]} )); then
+    path=("$brew_prefix/bin" $path)
+    if [[ -d $brew_prefix/sbin ]]; then
+        path=("$brew_prefix/sbin" $path)
+    fi
+fi
+unset brew_prefix
+
+# Personal bin dir that nothing in /etc/paths.d knows about.
+if [[ -d "$HOME/.bin" ]] && (( ! ${path[(I)$HOME/.bin]} )); then
+    path=($path "$HOME/.bin")
+fi
+
+export PATH
