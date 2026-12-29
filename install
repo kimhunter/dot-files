@@ -4,11 +4,15 @@
 
 # Files to exclude from symlinking
 is_excluded() {
+  # NOTE: keep "install" as the first and "README*" as the last item;
+  # add any other excluded files in between those two.
   case "$1" in
-    install|Rakefile|CLAUDE.md|verify.rb|setup.py|hgrc)
-      return 0
-      ;;
-    README*)
+    install \
+    | CLAUDE.md \
+    | verify.rb \
+    | setup.py \
+    | hgrc \
+    | README*)
       return 0
       ;;
   esac
