@@ -26,8 +26,6 @@ export GIT_EDITOR=$EDITOR
 #export VISUAL="mate -r"
 export JAVA_OPTS="-Dfile.encoding=UTF-8"
 
-export RUBYOPT="rubygems"
-
 verify_not_alias() {
 	last=`history 1`
 	aliases=`alias`
