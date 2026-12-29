@@ -47,7 +47,7 @@ zstyle ':vcs_info:*' disable-patterns "($HOME/?|~/|/Network/*)"
 
 add-zsh-hook precmd vcs_info
 setopt PROMPT_SUBST
-PROMPT=$'%m:$OS_VERSION %~ ${vcs_info_msg_0_} %v\n$ '
+PROMPT=$'%m:$OS_VERSION %~ ${vcs_info_msg_0_}\n$ '
 
 # Git stuff
 PERSISTENT_DEV_DIR="$HOME/.xcdev"
