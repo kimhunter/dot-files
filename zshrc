@@ -33,13 +33,9 @@ setopt autocd
 #     Prompt     #
 ##################
 
-# allow easy change of prompt
-autoload -Uz promptinit
-promptinit
-
 # Load version control information
 # Set up the prompt (with git branch name)
-autoload -Uz vcs_info
+autoload -Uz add-zsh-hook vcs_info
 # For debugging output
 # zstyle ':vcs_info:*+*:*' debug true
 zstyle ':vcs_info:*' enable git
@@ -49,7 +45,7 @@ zstyle ':vcs_info:*' stagedstr ' +'
 zstyle ':vcs_info:git:*' formats '%F{red}(%b%u%c)%f'
 zstyle ':vcs_info:*' disable-patterns "($HOME/?|~/|/Network/*)"
 
-precmd() { vcs_info }
+add-zsh-hook precmd vcs_info
 setopt PROMPT_SUBST
 PROMPT=$'%m:$OS_VERSION %~ ${vcs_info_msg_0_} %v\n$ '
 
