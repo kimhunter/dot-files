@@ -1,4 +1,5 @@
 alias ls='ls -G'
+alias grep='grep --color=auto'
 alias la='ls -lah'
 alias ll='ls -lah'
 alias ..='cd ..;'
