@@ -8,9 +8,10 @@
 #   /etc/zshenv   ~/.zshenv   /etc/zprofile   ~/.zprofile
 #   /etc/zshrc    ~/.zshrc    /etc/zlogin     ~/.zlogin
 #
-# Non-login shells — `zsh -c`, `#!/bin/zsh` scripts, `ssh host command` —
-# never read this file; they only see ~/.zshenv. Put anything that has to
-# work there in ~/.zshenv instead.
+# Non-interactive shells — `zsh -c`, `#!/bin/zsh` scripts, `ssh host command` —
+# never read this file; they only see ~/.zshenv. (Non-login interactive
+# shells skip this file but do read ~/.zshrc.) Put anything that has to
+# work in every shell in ~/.zshenv instead.
 
 # Collapse duplicate PATH entries; first occurrence wins.
 typeset -U path PATH
@@ -36,9 +37,6 @@ fi
 if [[ -n $brew_prefix && -d $brew_prefix/bin ]] \
     && (( ! ${path[(I)$brew_prefix/bin]} )); then
     path=("$brew_prefix/bin" $path)
-    if [[ -d $brew_prefix/sbin ]]; then
-        path=("$brew_prefix/sbin" $path)
-    fi
 fi
 unset brew_prefix
 

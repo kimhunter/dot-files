@@ -14,8 +14,9 @@ fi
 ###################
 #   Environment   #
 ###################
-MANPAGER="less --use-color -Dd+B -Du+208"
+export MANPAGER="less --use-color -Dd+B -Du+208"
 export HOMEBREW_NO_ANALYTICS=1
+export HOMEBREW_NO_INSTALL_CLEANUP=1
 export HOMEBREW_AUTO_UPDATE_SECS=172800
 export LESS="-R"
 export EDITOR='vim'
@@ -35,8 +36,6 @@ setopt autocd
 # allow easy change of prompt
 autoload -Uz promptinit
 promptinit
-
-export TERM=xterm-256color
 
 # Load version control information
 # Set up the prompt (with git branch name)
@@ -129,10 +128,8 @@ setopt correct
 
 # Brew completion
 if [[ -d /opt/homebrew/share/zsh/site-functions ]]; then
-  HOMEBREW_NO_INSTALL_CLEANUP=1
   FPATH="/opt/homebrew/share/zsh/site-functions:${FPATH}"
 elif [[ -d /usr/local/share/zsh/site-functions ]]; then
-  HOMEBREW_NO_INSTALL_CLEANUP=1
   FPATH="/usr/local/share/zsh/site-functions:${FPATH}"
 fi
 
