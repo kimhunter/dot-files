@@ -43,7 +43,10 @@ zstyle ':vcs_info:*' check-for-changes true
 zstyle ':vcs_info:*' unstagedstr ' *'
 zstyle ':vcs_info:*' stagedstr ' +'
 zstyle ':vcs_info:git:*' formats '%F{red}(%b%u%c)%f'
-zstyle ':vcs_info:*' disable-patterns "($HOME/?|~/|/Network/*)"
+# vcs_info matches these against the absolute $PWD, so they must be
+# absolute patterns; ${(b)HOME} quotes any glob metacharacters in the
+# home path so it is treated literally.
+zstyle ':vcs_info:*' disable-patterns "(${(b)HOME}|/Network/*)"
 
 add-zsh-hook precmd vcs_info
 setopt PROMPT_SUBST
