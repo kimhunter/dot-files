@@ -49,7 +49,10 @@ zstyle ':vcs_info:*' stagedstr ' +'
 zstyle ':vcs_info:git:*' formats '%F{red}(%b%u%c)%f'
 # vcs_info matches these against the absolute $PWD, so they must be
 # absolute patterns; ${(b)HOME} quotes any glob metacharacters in the
-# home path so it is treated literally.
+# home path so it is treated literally. $HOME itself is excluded on
+# purpose: it is never a git repo, and probing for git there on every
+# prompt would slow down opening a new terminal window. The pattern
+# has no wildcard, so repos under $HOME still get vcs_info as intended.
 zstyle ':vcs_info:*' disable-patterns "(${(b)HOME}|/Network/*)"
 
 add-zsh-hook precmd vcs_info
