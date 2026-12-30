@@ -8,10 +8,12 @@
 #   /etc/zshenv   ~/.zshenv   /etc/zprofile   ~/.zprofile
 #   /etc/zshrc    ~/.zshrc    /etc/zlogin     ~/.zlogin
 #
-# Non-interactive shells — `zsh -c`, `#!/bin/zsh` scripts, `ssh host command` —
-# never read this file; they only see ~/.zshenv. (Non-login interactive
-# shells skip this file but do read ~/.zshrc.) Put anything that has to
-# work in every shell in ~/.zshenv instead.
+# Ordinary non-login, non-interactive shells — `zsh -c`, scripts, and
+# typically `ssh host command` — skip this file and ~/.zshrc; among
+# personal startup files, they read only ~/.zshenv.
+#
+# Non-login interactive shells read ~/.zshrc. Non-interactive login
+# shells, such as `zsh -lc 'command'`, do read this file.
 
 # Collapse duplicate PATH entries; first occurrence wins.
 typeset -U path PATH

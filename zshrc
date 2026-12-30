@@ -174,6 +174,6 @@ bindkey -M viins '^Xe' edit-command-line
 # Print the startup profile if profiling is enabled at the top of this
 # file; runs before the first prompt, so the table contains only rc-file
 # costs (hook calls that happen at prompt time won't show up).
-#if (( $+functions[zprof] )); then
+#if (( $+builtins[zprof] )); then
 #    zprof
 #fi
