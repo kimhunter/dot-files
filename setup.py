@@ -12,6 +12,13 @@ SKIP = {
     "Makefile",
     "setup.py",
     ".DS_Store",
+}
+
+# Filename prefixes the installer should never symlink into ~.
+# Any file whose name starts with one of these is skipped.
+SKIP_PREFIXES = {
+    "README",
+    "tmp",
     "temp",
 }
 
@@ -19,7 +26,7 @@ SKIP = {
 def files_to_install(root: Path) -> Iterable[Path]:
     """Yield all files in *root* that are not in SKIP and are plain files."""
     for p in root.iterdir():
-        if p.name in SKIP or p.name.startswith('.'):
+        if p.name in SKIP or p.name.startswith('.') or p.name.startswith(tuple(SKIP_PREFIXES)):
             continue
         if not p.is_file():
             continue
