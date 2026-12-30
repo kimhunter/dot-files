@@ -12,6 +12,8 @@ is_excluded() {
     | hgrc \
     | osx \
     | setup.py \
+    | tmp* \
+    | temp \
     | verify.rb \
     | README*)
       return 0

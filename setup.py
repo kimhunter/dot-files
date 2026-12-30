@@ -4,13 +4,24 @@ import sys
 from pathlib import Path
 from typing import Iterable
 
-SKIP = {"Rakefile", "README", "Makefile", "setup.py", ".DS_Store"}
+# Files and directories the installer should never symlink into ~.
+# Keep one entry per line (easier to read and to diff when adding new ones).
+SKIP = {
+    "Rakefile",
+    "README",
+    "Makefile",
+    "setup.py",
+    ".DS_Store",
+    "temp",
+}
 
 
 def files_to_install(root: Path) -> Iterable[Path]:
     """Yield all files in *root* that are not in SKIP and are plain files."""
     for p in root.iterdir():
         if p.name in SKIP or p.name.startswith('.'):
+            continue
+        if not p.is_file():
             continue
         yield p
 
