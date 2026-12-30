@@ -15,6 +15,16 @@
 # Non-login interactive shells read ~/.zshrc. Non-interactive login
 # shells, such as `zsh -lc 'command'`, do read this file.
 
+#########
+# ZPROF #
+#########
+# To profile shell startup: uncomment the line below and open a new
+# shell — the zprof table prints at the end of startup (see the guarded
+# zprof call at the bottom of .zshrc, a no-op unless zprof is loaded).
+# Re-comment it when done profiling.
+#zmodload zsh/zprof
+
+
 # Collapse duplicate PATH entries; first occurrence wins.
 typeset -U path PATH
 

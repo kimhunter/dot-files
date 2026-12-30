@@ -1,10 +1,5 @@
 # vim:ft=zsh
-#
-# To profile shell startup: uncomment the line below and open a new
-# shell — the zprof table prints at the end of startup (see the guarded
-# zprof call at the bottom of this file, a no-op unless zprof is loaded).
-# Re-comment it when done profiling.
-#zmodload zsh/zprof
+
 
 if [[ -r ~/.aliases.sh ]]; then
     . ~/.aliases.sh
@@ -174,9 +169,9 @@ autoload -Uz compinit
 # editing the command line in $EDITOR
 bindkey -M viins '^Xe' edit-command-line
 
-# Print the startup profile if profiling is enabled at the top of this
-# file; runs before the first prompt, so the table contains only rc-file
-# costs (hook calls that happen at prompt time won't show up).
-#if (( $+builtins[zprof] )); then
-#    zprof
-#fi
+# Print the startup profile if profiling is enabled at the top
+# of .zprofile; runs before the first prompt, so the table contains
+# only rc-file costs (hook calls that happen at prompt time won't show up).
+if (( $+builtins[zprof] )); then
+    zprof
+fi
