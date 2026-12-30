@@ -115,8 +115,9 @@ bindkey -M viins '^[[H' beginning-of-line
 bindkey -M viins '^[[F' end-of-line
 bindkey -M viins '^[[3~' delete-char
 
-# Edit the current command line in $EDITOR. (^Xe is bound again after
-# compinit at the end of the file — compinit claims it for _expand_word.)
+# Edit the current command line in $EDITOR. This binds the ^X^E form
+# (Ctrl-X, Ctrl-E); a distinct ^Xe form (Ctrl-X, then e) is bound below
+# after compinit, which claims ^Xe for _expand_word.
 bindkey -M viins '^X^E' edit-command-line
 
 # Vi command mode: v opens the current command line in $EDITOR
