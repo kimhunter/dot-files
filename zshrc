@@ -148,11 +148,28 @@ zstyle ':completion:*' menu select
 zstyle ':completion:*' use-cache on
 zstyle ':completion:*' cache-path "$HOME/.zcompcache"
 
+# Loose matching tiers, tried in order: exact prefix, case-insensitive,
+# then separator-aware fuzzy (git diff or/m<TAB> -> origin/main). The
+# last tier appends a trailing '*', which is a no-op but harmless.
+zstyle ':completion:*' matcher-list '' \
+  'm:{a-zA-Z}={A-Za-z}' \
+  'r:|[._-/]=** r:|=**' \
+  'l:|=* r:|=*'
+
 # Brew completion
 if [[ -d /opt/homebrew/share/zsh/site-functions ]]; then
   FPATH="/opt/homebrew/share/zsh/site-functions:${FPATH}"
 elif [[ -d /usr/local/share/zsh/site-functions ]]; then
   FPATH="/usr/local/share/zsh/site-functions:${FPATH}"
+fi
+
+# Prefer zsh's native _git over Homebrew's git-completion wrapper (which
+# brew puts in site-functions above). The wrapper asks git for refs
+# already filtered by the typed prefix, so partial matches like or/m
+# never become candidates; the native _git passes the full ref list to
+# zsh, where the fuzzy matcher-list above can match it.
+if [[ -d /usr/share/zsh/${ZSH_VERSION}/functions ]]; then
+  FPATH="/usr/share/zsh/${ZSH_VERSION}/functions:${FPATH}"
 fi
 
 autoload -Uz compinit
