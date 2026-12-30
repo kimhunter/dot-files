@@ -30,6 +30,7 @@ export GIT_EDITOR=$EDITOR
 ###################
 unsetopt beep
 setopt autocd
+setopt interactive_comments # allow # comments on interactive command lines
 
 
 ##################
@@ -70,8 +71,10 @@ setopt NOMATCH
 ## History command configuration
 setopt extended_history       # record timestamp of command in HISTFILE
 setopt hist_expire_dups_first # delete duplicates first when HISTFILE size exceeds HISTSIZE
+setopt hist_find_no_dups      # don't match duplicated entries when searching history
 setopt hist_ignore_dups       # ignore duplicated commands history list
 setopt hist_ignore_space      # ignore commands that start with space
+setopt hist_reduce_blanks     # remove extra blanks from commands saved to history
 setopt hist_verify            # show command with history expansion to user before running it
 setopt inc_append_history     # add commands to HISTFILE in order of execution
 setopt share_history          # share command history data
@@ -88,6 +91,11 @@ zstyle ':completion:*' matcher-list '' 'm:{a-zA-Z}={A-Za-z}'
 # system /etc/zshrc binds into whichever map is current.
 bindkey -v
 
+# Wait 0.2 seconds (default 40 = 0.4s) for the next key after Esc before
+# treating it as a complete sequence; cuts the Vi mode-switch delay
+# without being so tight that fast multi-key commands misfire.
+KEYTIMEOUT=20
+
 autoload -Uz up-line-or-beginning-search down-line-or-beginning-search
 autoload -Uz edit-command-line
 
@@ -99,6 +107,9 @@ zle -N edit-command-line
 bindkey -M viins '^[[A' up-line-or-beginning-search
 bindkey -M viins '^[[B' down-line-or-beginning-search
 
+# Ctrl-R: incremental search backward through history
+bindkey -M viins '^R' history-incremental-search-backward
+
 # Home / End / forward Delete — stock viins doesn't bind these, and
 # /etc/zshrc's terminfo binds land in the emacs keymap
 bindkey -M viins '^[[H' beginning-of-line
@@ -108,6 +119,9 @@ bindkey -M viins '^[[3~' delete-char
 # Edit the current command line in $EDITOR. (^Xe is bound again after
 # compinit at the end of the file — compinit claims it for _expand_word.)
 bindkey -M viins '^X^E' edit-command-line
+
+# Vi command mode: v opens the current command line in $EDITOR
+bindkey -M vicmd 'v' edit-command-line
 
 
 
