@@ -121,6 +121,12 @@ bindkey -M viins '^X^E' edit-command-line
 # Vi command mode: v opens the current command line in $EDITOR
 bindkey -M vicmd 'v' edit-command-line
 
+# Open the editor in charwise visual mode. The VimEnter autocmd fires after
+# the widget's cursor-positioning -c, so the anchor and cursor start together
+# and nothing is pre-selected.
+zstyle ':zle:edit-command-line' editor \
+  vim -c 'autocmd VimEnter * normal! v'
+
 
 
 ###################
